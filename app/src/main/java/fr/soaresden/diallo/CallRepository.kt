@@ -55,9 +55,13 @@ object CallRepository {
         val byKey = HashMap<String, Contact>()
         for (c in contacts) { val k = key(c.number); if (k.isNotEmpty() && !byKey.containsKey(k)) byKey[k] = c }
         val raw = rawCalls(ctx)
-        val calls = raw.map { e ->
-            if (e.name != null && e.photoUri != null) e
-            else { val m = byKey[key(e.number)]; e.copy(name = e.name ?: m?.name, photoUri = e.photoUri ?: m?.photoUri) }
+        // Le nom gardé dans le journal (CACHED_NAME) est celui du moment de l'appel : il peut être faux depuis
+        // (contact renommé ou supprimé, numéro réattribué, ou mauvais rapprochement du système qui ne compare que
+        // les 7 derniers chiffres). Comme le Téléphone de Google, on se fie aux contacts actuels. Le nom gardé ne
+        // sert que si les contacts sont illisibles (autorisation refusée).
+        val calls = if (contacts.isEmpty()) raw else raw.map { e ->
+            val m = byKey[key(e.number)]
+            if (m?.name == e.name && m?.photoUri == e.photoUri) e else e.copy(name = m?.name, photoUri = m?.photoUri)
         }
         val groups = contacts.flatMap { it.groups }.distinct().sortedWith(compareBy({ !it.startsWith("⭐") }, { it.lowercase() }))
         val st = stats(calls)

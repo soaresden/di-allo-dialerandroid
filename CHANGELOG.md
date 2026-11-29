@@ -3,6 +3,10 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-11-29-01
+- 👤 Récents : le nom affiché est celui du contact **actuel**, comme dans le Téléphone de Google. Avant, Di-Allô reprenait le nom gardé dans le journal au moment de l'appel, qui pouvait être faux (contact renommé ou supprimé, numéro qui a changé de propriétaire, mauvais rapprochement du système)
+- 📱 Écran d'appel : la ligne « Allumer l'écran » disparaît. Sur Xiaomi, son réglage ouvrait une page vide, et l'écran s'allume déjà avec les autres autorisations
+
 ## 2026-11-27-03
 - 🔔 **Correctif important** : après un appel raccroché par le correspondant, l'appel suivant pouvait ne pas sonner. La tonalité de fin d'appel ne touche plus au mode audio du téléphone
 - 📴 Fin d'appel : un seul « tut » au lieu de trois

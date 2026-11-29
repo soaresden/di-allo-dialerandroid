@@ -5,7 +5,6 @@ import android.app.NotificationManager
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.net.Uri
@@ -37,7 +36,6 @@ import androidx.lifecycle.LifecycleEventObserver
 /**
  * Ce qu'il faut pour que l'écran s'allume et montre l'appel quand le téléphone est verrouillé :
  * - Android 14+ : les notifications plein écran ;
- * - Android 15+ : « Allumer l'écran » (accès spécial des applis) ;
  * - HyperOS / MIUI : « Afficher sur l'écran de verrouillage » et « Fenêtres pop-up en arrière-plan »,
  *   refusées par défaut aux applis qui ne sont pas de Xiaomi.
  */
@@ -56,9 +54,8 @@ internal object CallScreenAccess {
                 go(c, Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg(c)))
             }
         }
-        turnScreenOn(ctx)?.let { ok ->
-            out += Item(tr("Allumer l'écran"), ok) { c -> go(c, Intent("android.settings.TURN_SCREEN_ON_SETTINGS", pkg(c))) }
-        }
+        // « Allumer l'écran » (Android 15) n'est pas listé : HyperOS n'a pas de page pour l'accorder (page vide),
+        // et l'écran d'appel s'allume déjà grâce aux autorisations ci-dessous.
         if (xiaomi) {
             miuiOp(ctx, 10020)?.let { ok -> out += Item(tr("Afficher sur l'écran de verrouillage"), ok) { c -> openMiui(c) } }
             miuiOp(ctx, 10021)?.let { ok -> out += Item(tr("Fenêtres pop-up en arrière-plan"), ok) { c -> openMiui(c) } }
@@ -67,19 +64,6 @@ internal object CallScreenAccess {
     }
 
     fun missing(ctx: Context) = items(ctx).count { !it.ok }
-
-    /** null : rien à vérifier sur ce téléphone. */
-    private fun turnScreenOn(ctx: Context): Boolean? {
-        if (Build.VERSION.SDK_INT < 35) return null
-        return try {
-            val ops = ctx.getSystemService(AppOpsManager::class.java)
-            when (ops.unsafeCheckOpNoThrow("android:turn_screen_on", Process.myUid(), ctx.packageName)) {
-                AppOpsManager.MODE_ALLOWED -> true
-                AppOpsManager.MODE_DEFAULT -> ctx.checkSelfPermission("android.permission.TURN_SCREEN_ON") == PackageManager.PERMISSION_GRANTED
-                else -> false
-            }
-        } catch (_: Throwable) { null }
-    }
 
     /** Autorisations propres à MIUI / HyperOS (10020 : écran de verrouillage, 10021 : démarrage en arrière-plan). */
     private fun miuiOp(ctx: Context, op: Int): Boolean? = try {
