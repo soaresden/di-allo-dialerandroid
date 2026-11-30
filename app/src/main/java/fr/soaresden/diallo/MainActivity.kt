@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
         I18n.init(this)
         Updater.schedule(applicationContext)
         DataFolder.init(this)
-        takeTab(intent)
+        takeTab(intent, fresh = savedInstanceState == null)
         setContent { App() }
     }
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); takeTab(intent) }
@@ -61,14 +61,22 @@ class MainActivity : ComponentActivity() {
         FavoritesWidget.refresh(this)
         if (!HyperInCallService.inCall) lifecycleScope.launch { Updater.checkAndPop(this@MainActivity) }   // nouvelle version ? fenêtre tout de suite
     }
-    private fun takeTab(i: Intent?) {
+    private fun takeTab(i: Intent?, fresh: Boolean = true) {
         i?.getIntExtra("tab", -1)?.takeIf { it >= 0 }?.let { openTab.intValue = it }
+        // numéro venu d'ailleurs (texte surligné dans Chrome › Appeler, lien tel:, autre appli) : il va dans le clavier
+        if (fresh && i != null && (i.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0 &&
+            (i.action == Intent.ACTION_DIAL || i.action == Intent.ACTION_VIEW) && i.data?.scheme == "tel") {
+            val n = (i.data?.schemeSpecificPart ?: "").filter { it.isDigit() || it in "+*#,;" }
+            if (n.isNotEmpty()) { dialNumber.value = n; openTab.intValue = 0 }
+        }
         if (i?.getBooleanExtra("update", false) == true) Updater.showDialog.value = true   // depuis la notification
     }
 
     companion object {
         /** Onglet demandé de l'extérieur (écran d'appel « Ajouter », widget…). */
         val openTab = mutableIntStateOf(-1)
+        /** Numéro à mettre dans le clavier (lien tel: reçu d'une autre appli). */
+        val dialNumber = mutableStateOf<String?>(null)
     }
 }
 

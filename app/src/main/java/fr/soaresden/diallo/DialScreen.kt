@@ -143,6 +143,9 @@ internal fun DialScreen(
     // Clavier réductible : la liste prend tout l'écran. Il se replie quand on fait défiler la liste vers le bas,
     // ou avec la flèche ⌄ ; le bouton « Clavier » le rouvre. Toujours ouvert en mode composeur.
     val padState = rememberSaveable { mutableStateOf(true) }
+    // numéro reçu d'une autre appli (Chrome › Appeler, lien tel:…) : dans le clavier, prêt à appeler
+    val askNumber by MainActivity.dialNumber
+    LaunchedEffect(askNumber) { askNumber?.let { value = it; padState.value = true; MainActivity.dialNumber.value = null } }
     val collapseOnScroll = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {

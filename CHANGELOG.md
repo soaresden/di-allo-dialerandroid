@@ -3,6 +3,9 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-11-30-01
+- 🔗 Numéro surligné dans Chrome (ou lien « tel: » d'une autre appli) › Appeler avec Di-Allô : le numéro arrive dans le clavier, prêt à appeler
+
 ## 2026-11-29-01
 - 👤 Récents : le nom affiché est celui du contact **actuel**, comme dans le Téléphone de Google. Avant, Di-Allô reprenait le nom gardé dans le journal au moment de l'appel, qui pouvait être faux (contact renommé ou supprimé, numéro qui a changé de propriétaire, mauvais rapprochement du système)
 - 📱 Écran d'appel : la ligne « Allumer l'écran » disparaît. Sur Xiaomi, son réglage ouvrait une page vide, et l'écran s'allume déjà avec les autres autorisations
