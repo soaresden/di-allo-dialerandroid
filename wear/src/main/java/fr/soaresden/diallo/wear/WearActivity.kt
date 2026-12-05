@@ -182,8 +182,9 @@ private fun Pad() {
             }
         }
         LazyColumn(state = list,
-            modifier = Modifier.align(Alignment.CenterEnd).width(maxWidth * 0.48f).fillMaxHeight(),
-            contentPadding = PaddingValues(top = maxHeight * 0.24f, bottom = maxHeight * 0.22f, start = 4.dp, end = maxWidth * 0.07f),
+            // hauteur du clavier : la liste défile dans la partie large de l'écran rond, rien n'est rogné par le bord
+            modifier = Modifier.align(Alignment.CenterEnd).width(maxWidth * 0.48f).height(maxHeight * 0.64f).clip(RoundedCornerShape(10.dp)),
+            contentPadding = PaddingValues(start = 4.dp, end = maxWidth * 0.09f),
             verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (found.isEmpty()) item {
                 Text(stringResource(if (typed.isEmpty()) R.string.open_phone else R.string.no_match), fontSize = 10.sp, color = Color.Gray, lineHeight = 12.sp)
