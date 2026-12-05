@@ -21,7 +21,6 @@
 | 🎙️ Enregistrement des appels (MP3) | ❌ | ✅ |
 | 📼 Messagerie visuelle (Free) | ❌ | ✅ |
 | 💬 Sauvegarde des SMS / MMS | ❌ | ✅ |
-| 🚗 Android Auto (clavier T9, favoris, récents, contacts par lettre) | ❌ (Google ne l'autorise pas encore en production) | ✅ |
 | ⌚ Appli montre Wear OS (clavier T9, récents, rappeler, complication) | bientôt | ✅ `Di-Allo-montre-<version>.apk` |
 
 **Di-Allô F = la version Play Store + l'enregistrement des appels + la messagerie visuelle + la sauvegarde des SMS.**
@@ -85,12 +84,6 @@ c'est elle qui affiche l'écran d'appel.
 - Touche le logo 😎 pour une petite surprise
 - 📼 *(Di-Allô F)* **Messagerie visuelle** Free : la liste des messages vocaux, à écouter dans l'appli
 - 📁 **Dossier de travail** : notes et réglages synchronisés automatiquement, et **sauvegarde quotidienne complète** du journal d'appels (et, dans Di-Allô F, des SMS/MMS photos comprises) au format *SMS Backup & Restore*. Restauration intégrée.
-
-### 🚗 Android Auto *(Di-Allô F)*
-- **Clavier T9** : tape les lettres du nom (ou le numéro), la touche « résultats » donne les contacts qui correspondent
-- **Contacts par lettre** : toutes les lettres d'un coup, un appui sur « M » et tu y es, sans faire défiler
-- **Favoris** et **Récents**, un appui pour appeler. Pendant l'appel, c'est l'écran d'appel d'Android Auto
-- Pour la voir : Android Auto › Réglages › touche 10 fois « Version » (mode développeur) › ⋮ › Paramètres pour les développeurs › **Sources inconnues**
 
 ### ⌚ Montre Wear OS
 - **Clavier T9** au poignet, avec le meilleur contact affiché en direct, **Récents**, et **Rappeler** le dernier appel en un appui
