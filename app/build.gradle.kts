@@ -10,7 +10,8 @@ plugins {
 val verFile = rootProject.file("version.properties")
 val verProps = Properties().apply { if (verFile.exists()) verFile.inputStream().use { load(it) } }
 val today: String = LocalDate.now().toString()
-val isBuild = gradle.startParameter.taskNames.any { t -> listOf("assemble", "install", "bundle").any { t.contains(it, ignoreCase = true) } }
+// une compilation de la montre seule (:wear:…) n'avance pas le numéro : elle reprend celui du téléphone
+val isBuild = gradle.startParameter.taskNames.any { t -> !t.startsWith(":wear:") && listOf("assemble", "install", "bundle").any { t.contains(it, ignoreCase = true) } }
 val lastN = verProps.getProperty("n", "0").toInt()
 val buildN = if (verProps.getProperty("day") == today) (if (isBuild) lastN + 1 else lastN.coerceAtLeast(1)) else 1
 if (isBuild) {

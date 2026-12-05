@@ -10,8 +10,8 @@ val verProps = Properties().apply { rootProject.file("version.properties").takeI
 val verDay: String = verProps.getProperty("day", "2026-01-01")
 val verN = verProps.getProperty("n", "1").toInt()
 val verName = "%s-%02d".format(verDay, verN)
-// numéro unique sur le Play Store (le téléphone a yyMMddXX, la montre 1yyMMddXX)
-val verCode = 100_000_000 + verDay.replace("-", "").drop(2).toInt() * 100 + verN
+// numéro à part sur le Play Store : le téléphone a yyMMddXX, la montre 2yyMMddXX (toujours plus haut)
+val verCode = 200_000_000 + verDay.replace("-", "").drop(2).toInt() * 100 + verN
 
 android {
     namespace = "fr.soaresden.diallo.wear"
@@ -43,12 +43,12 @@ android {
         create("github") {
             dimension = "dist"
             applicationIdSuffix = ".github"
-            versionNameSuffix = "f"
+            versionNameSuffix = "f-w"   // -w : la montre (2026-12-05-01f-w)
             signingConfig = signingConfigs.getByName("debug")
         }
         create("play") {
             dimension = "dist"
-            versionNameSuffix = "p"
+            versionNameSuffix = "p-w"
             signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
