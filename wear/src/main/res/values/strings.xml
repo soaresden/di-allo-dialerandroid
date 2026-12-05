@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Di-Allô</string>
+    <string name="keypad">Clavier</string>
+    <string name="recents">Récents</string>
+    <string name="call_back">Rappeler %s</string>
+    <string name="call_x">Appeler %s</string>
+    <string name="missed_calls">Appels manqués</string>
+    <string name="missed">manqué</string>
+    <string name="outgoing">sortant</string>
+    <string name="incoming">reçu</string>
+    <string name="open_phone">Ouvre Di-Allô sur le téléphone</string>
+    <string name="refresh">Actualiser</string>
+    <string name="no_match">Aucun contact</string>
+    <string name="unreachable">Téléphone injoignable</string>
+    <string name="calling">Appel sur le téléphone…</string>
+    <string name="results">%d contacts</string>
+    <string name="delete">Effacer</string>
+</resources>

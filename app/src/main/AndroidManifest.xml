@@ -137,6 +137,16 @@
             </intent-filter>
         </service>
 
+        <!-- Montre Wear OS : appels demandés depuis la montre, demande de données -->
+        <service
+            android:name=".WearListener"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/diallo" />
+            </intent-filter>
+        </service>
+
         <!-- ===== Composants requis pour le rôle "SMS par défaut" (restauration de backup) ===== -->
         <receiver
             android:name=".SmsDeliverReceiver"

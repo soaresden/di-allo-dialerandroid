@@ -9,7 +9,7 @@
 #
 # Avant de remplacer les APK, leurs compteurs de téléchargements (remis à zéro par GitHub) sont ajoutés à
 # ../myhtml/dl-history.json, que le graphique de la page myhtml combine avec le compteur en direct.
-# Ordre des fichiers : l'APK Di-Allô F d'abord, puis Di-Allo-Ancienne-version.apk EN DERNIER : les anciennes
+# Ordre des fichiers : l'APK Di-Allô F d'abord (puis celui de la montre), puis Di-Allo-Ancienne-version.apk EN DERNIER : les anciennes
 # installations prennent le premier .apk de la liste, que GitHub classe du plus récent au plus ancien.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -30,10 +30,15 @@ P=$(unzip -p app/build/outputs/bundle/playRelease/app-play-release.aab base/mani
 echo "Version : $V (Play : $P)"
 
 F="Di-Allo-github-$V.apk"; OLDAPK="Di-Allo-Ancienne-version.apk"; AAB="Di-Allo-playstore-$P.aab"
-run rm -f Di-Allo-github-*.apk Di-Allo-playstore-*.aab "$OLDAPK"
+# montre Wear OS (compilée avec le téléphone : mêmes tâches assembleGithubRelease / bundlePlayRelease).
+# Pas de « github » dans son nom : le système de mise à jour de Di-Allô F prend le .apk qui contient « github ».
+W="Di-Allo-montre-$V.apk"; WAAB="Di-Allo-montre-playstore-$P.aab"
+run rm -f Di-Allo-github-*.apk Di-Allo-playstore-*.aab Di-Allo-montre-*.apk Di-Allo-montre-*.aab "$OLDAPK"
 run cp "$G" "$F"
 run cp app/build/outputs/apk/legacy/release/app-legacy-release.apk "$OLDAPK"
 run cp app/build/outputs/bundle/playRelease/app-play-release.aab "$AAB"
+run cp wear/build/outputs/apk/github/release/wear-github-release.apk "$W"
+run cp wear/build/outputs/bundle/playRelease/wear-play-release.aab "$WAAB"
 
 # texte de la publication : les nouveautés de cette version, prises dans CHANGELOG.md
 NOTES=$(mktemp)
@@ -42,6 +47,8 @@ NOTES=$(mktemp)
   awk -v h="## ${V%f}" '$0==h {on=1; next} /^## / {on=0} on' CHANGELOG.md | sed '/^$/d'
   echo
   echo "📥 Di-Allô F : **\`$F\`**. Présentation, différences avec la version Play Store et installation (Play Protect à suspendre) : [README](https://github.com/$REPO#readme)."
+  echo
+  echo "⌚ Montre Wear OS : \`$W\`, à installer sur la montre (voir le README)."
 } > "$NOTES"
 grep -q '^- ' "$NOTES" || { echo "Pas de section « ## ${V%f} » dans CHANGELOG.md : écris les nouveautés d'abord."; exit 1; }
 echo "--- texte de la publication ---"; cat "$NOTES"; echo "-------------------------------"
@@ -72,6 +79,7 @@ run gh release edit "$CUR" --tag "v$V" --title "Di-Allô ${V%f} · Di-Allô F" -
 # 3. on remplace les fichiers : F d'abord, la version pont en dernier
 for a in $(gh api "repos/$REPO/releases/latest" --jq '.assets[].name'); do run gh release delete-asset "v$V" "$a" -y; done
 run gh release upload "v$V" "$F"
+run gh release upload "v$V" "$W"
 run gh release upload "v$V" "$OLDAPK"
 
 # numéro de build du jour, avancé par la compilation
@@ -89,4 +97,4 @@ run git -C "$MYHTML" commit -q -m "Di-Allô F : compteurs de $(echo "$ROW" | sed
 run git -C "$MYHTML" push -q
 
 [ "$DRY" = "--dry-run" ] || gh api "repos/$REPO/releases/latest" --jq '"Publiée : " + .tag_name + " · " + ([.assets[].name] | join(", "))'
-echo "AAB pour la Play Console : $AAB"
+echo "AAB pour la Play Console : $AAB (téléphone) et $WAAB (montre, piste Wear OS)"

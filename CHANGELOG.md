@@ -3,6 +3,10 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-05-01
+- 🚗 **Android Auto** *(Di-Allô F)* : clavier T9 qui filtre les contacts comme sur le téléphone, contacts par lettre (un appui sur « M » et tu y es), favoris et récents
+- ⌚ **Appli montre Wear OS** : clavier T9 avec le meilleur contact en direct, récents, « Rappeler » le dernier appel, complication des appels manqués. C'est le téléphone qui appelle
+
 ## 2026-11-30-01
 - 🔗 Numéro surligné dans Chrome (ou lien « tel: » d'une autre appli) › Appeler avec Di-Allô : le numéro arrive dans le clavier, prêt à appeler
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypad">Tastiera</string>
+    <string name="recents">Recenti</string>
+    <string name="call_back">Richiama %s</string>
+    <string name="call_x">Chiama %s</string>
+    <string name="missed_calls">Chiamate perse</string>
+    <string name="missed">persa</string>
+    <string name="outgoing">in uscita</string>
+    <string name="incoming">ricevuta</string>
+    <string name="open_phone">Apri Di-Allô sul telefono</string>
+    <string name="refresh">Aggiorna</string>
+    <string name="no_match">Nessun contatto</string>
+    <string name="unreachable">Telefono non raggiungibile</string>
+    <string name="calling">Chiamata dal telefono…</string>
+    <string name="results">%d contatti</string>
+    <string name="delete">Cancella</string>
+</resources>

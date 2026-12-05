@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypad">Teclado</string>
+    <string name="recents">Recentes</string>
+    <string name="call_back">Retornar para %s</string>
+    <string name="call_x">Ligar para %s</string>
+    <string name="missed_calls">Chamadas perdidas</string>
+    <string name="missed">perdida</string>
+    <string name="outgoing">feita</string>
+    <string name="incoming">recebida</string>
+    <string name="open_phone">Abra o Di-Allô no celular</string>
+    <string name="refresh">Atualizar</string>
+    <string name="no_match">Nenhum contato</string>
+    <string name="unreachable">Celular inacessível</string>
+    <string name="calling">Ligando pelo celular…</string>
+    <string name="results">%d contatos</string>
+    <string name="delete">Apagar</string>
+</resources>

@@ -59,6 +59,7 @@ class MainActivity : ComponentActivity() {
         Home.detect(this)
         if (!HyperInCallService.inCall) { DataFolder.autoBackupIfDue(this); CallNotifier.cancel(this) }
         FavoritesWidget.refresh(this)
+        WearSync.push(this)   // montre : contacts et récents à jour
         if (!HyperInCallService.inCall) lifecycleScope.launch { Updater.checkAndPop(this@MainActivity) }   // nouvelle version ? fenêtre tout de suite
     }
     private fun takeTab(i: Intent?, fresh: Boolean = true) {

@@ -127,4 +127,6 @@ dependencies {
     implementation("com.github.MuntashirAkon:libadb-android:3.1.1")   // débogage sans fil → enregistrement d'appels (Apache-2.0)
     implementation("org.conscrypt:conscrypt-android:2.5.3")
     implementation("de.sciss:jump3r:1.0.5")   // encodeur MP3 (LAME en Java, LGPL)
+    implementation("com.google.android.gms:play-services-wearable:18.1.0")   // montre Wear OS : contacts, récents, appels
+    implementation("androidx.car.app:app:1.4.0")   // Android Auto (Di-Allô F) : clavier T9, favoris, récents, contacts par lettre
 }

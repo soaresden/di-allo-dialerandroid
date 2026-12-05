@@ -122,6 +122,7 @@ class HyperInCallService : InCallService() {
         if (Companion.calls.isEmpty()) {
             current.value = null; callState.intValue = Call.STATE_DISCONNECTED; version.intValue++
             AutoSpeaker.stop(); RingGestures.stop(); CallNotifier.cancel(this)
+            wearAfterCall(this)   // montre : récents à jour
         } else refresh()
     }
 

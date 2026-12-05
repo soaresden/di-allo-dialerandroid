@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Di-Allo"
 include(":app")
+include(":wear")   // appli montre Wear OS (clavier T9, récents)
