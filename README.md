@@ -89,7 +89,8 @@ c'est elle qui affiche l'écran d'appel.
 - **Clavier T9** au poignet, avec le meilleur contact affiché en direct, **Récents**, et **Rappeler** le dernier appel en un appui
 - **Complication** pour le cadran : le nombre d'appels manqués, un appui ouvre les récents
 - C'est le téléphone qui appelle : la montre sert de télécommande. Contacts et récents viennent de Di-Allô sur le téléphone
-- Installer *(Di-Allô F)* : sur la montre, Paramètres › Système › À propos › touche 7 fois « Numéro de build », puis Options pour les développeurs › **Débogage sans fil** › Associer. Sur l'ordinateur : `adb pair <ip:port>` (code affiché), `adb connect <ip:port>`, puis `adb install Di-Allo-montre-<version>.apk`
+- Installer *(Di-Allô F)*, depuis le téléphone : sur la montre, Paramètres › Système › À propos › touche 7 fois « Numéro de build », puis Options pour les développeurs › **Débogage sans fil** (active-le). Dans Di-Allô F : **Réglages › Raccourcis › Montre** › associe la montre (adresse et code de « Associer un nouvel appareil ») › **Installer sur la montre**. Les mises à jour se font avec le même bouton
+- Sans le téléphone : `adb pair <ip:port>`, `adb connect <ip:port>`, puis `adb install Di-Allo-montre-<version>.apk` depuis un ordinateur
 
 ---
 

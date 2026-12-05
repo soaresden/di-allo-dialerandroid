@@ -1,0 +1,198 @@
+{
+ "Montre": {
+  "en": "Watch",
+  "es": "Reloj",
+  "de": "Uhr",
+  "it": "Orologio",
+  "pt": "Relógio"
+ },
+ "Appli montre {0}": {
+  "en": "Watch app {0}",
+  "es": "App del reloj {0}",
+  "de": "Uhr-App {0}",
+  "it": "App orologio {0}",
+  "pt": "App do relógio {0}"
+ },
+ "Installer l'appli sur ta montre Wear OS": {
+  "en": "Install the app on your Wear OS watch",
+  "es": "Instala la app en tu reloj Wear OS",
+  "de": "App auf deiner Wear-OS-Uhr installieren",
+  "it": "Installa l'app sul tuo orologio Wear OS",
+  "pt": "Instale o app no seu relógio Wear OS"
+ },
+ "⚠️ Adresse attendue sous la forme 192.168.1.50:41234": {
+  "en": "⚠️ Expected address like 192.168.1.50:41234",
+  "es": "⚠️ Dirección esperada como 192.168.1.50:41234",
+  "de": "⚠️ Adresse im Format 192.168.1.50:41234",
+  "it": "⚠️ Indirizzo atteso come 192.168.1.50:41234",
+  "pt": "⚠️ Endereço esperado como 192.168.1.50:41234"
+ },
+ "✅ Montre associée": {
+  "en": "✅ Watch paired",
+  "es": "✅ Reloj vinculado",
+  "de": "✅ Uhr gekoppelt",
+  "it": "✅ Orologio associato",
+  "pt": "✅ Relógio pareado"
+ },
+ "Téléchargement de l'appli montre…": {
+  "en": "Downloading the watch app…",
+  "es": "Descargando la app del reloj…",
+  "de": "Uhr-App wird heruntergeladen…",
+  "it": "Download dell'app orologio…",
+  "pt": "Baixando o app do relógio…"
+ },
+ "Connexion à la montre…": {
+  "en": "Connecting to the watch…",
+  "es": "Conectando con el reloj…",
+  "de": "Verbindung zur Uhr…",
+  "it": "Connessione all'orologio…",
+  "pt": "Conectando ao relógio…"
+ },
+ "⚠️ Montre injoignable : vérifie que son « Débogage sans fil » est activé et qu'elle est sur le même Wi-Fi": {
+  "en": "⚠️ Watch unreachable: check that its \"Wireless debugging\" is on and that it's on the same Wi-Fi",
+  "es": "⚠️ Reloj inaccesible: comprueba que su «Depuración inalámbrica» está activada y que está en la misma Wi-Fi",
+  "de": "⚠️ Uhr nicht erreichbar: ist „Debugging über WLAN“ an und ist sie im selben WLAN?",
+  "it": "⚠️ Orologio non raggiungibile: controlla che il «Debug wireless» sia attivo e che sia sulla stessa Wi-Fi",
+  "pt": "⚠️ Relógio inacessível: verifique se a «Depuração por Wi-Fi» está ativada e se ele está no mesmo Wi-Fi"
+ },
+ "Installation sur la montre…": {
+  "en": "Installing on the watch…",
+  "es": "Instalando en el reloj…",
+  "de": "Installation auf der Uhr…",
+  "it": "Installazione sull'orologio…",
+  "pt": "Instalando no relógio…"
+ },
+ "✅ Appli montre installée. Tu peux couper le débogage sans fil de la montre.": {
+  "en": "✅ Watch app installed. You can turn off the watch's wireless debugging.",
+  "es": "✅ App del reloj instalada. Puedes desactivar la depuración inalámbrica del reloj.",
+  "de": "✅ Uhr-App installiert. Du kannst Debugging über WLAN auf der Uhr ausschalten.",
+  "it": "✅ App orologio installata. Puoi disattivare il debug wireless dell'orologio.",
+  "pt": "✅ App do relógio instalado. Você pode desativar a depuração por Wi-Fi do relógio."
+ },
+ "Installation refusée": {
+  "en": "Installation refused",
+  "es": "Instalación rechazada",
+  "de": "Installation abgelehnt",
+  "it": "Installazione rifiutata",
+  "pt": "Instalação recusada"
+ },
+ "⚠️ Pas d'appli montre dans la dernière publication": {
+  "en": "⚠️ No watch app in the latest release",
+  "es": "⚠️ No hay app del reloj en la última versión",
+  "de": "⚠️ Keine Uhr-App in der letzten Veröffentlichung",
+  "it": "⚠️ Nessuna app orologio nell'ultima versione",
+  "pt": "⚠️ Nenhum app do relógio na última versão"
+ },
+ "⚠️ Téléchargement impossible : {0}": {
+  "en": "⚠️ Download failed: {0}",
+  "es": "⚠️ No se pudo descargar: {0}",
+  "de": "⚠️ Download fehlgeschlagen: {0}",
+  "it": "⚠️ Download non riuscito: {0}",
+  "pt": "⚠️ Falha no download: {0}"
+ },
+ "Appli montre pas encore installée (ou montre jamais connectée)": {
+  "en": "Watch app not installed yet (or watch never connected)",
+  "es": "App del reloj aún no instalada (o reloj nunca conectado)",
+  "de": "Uhr-App noch nicht installiert (oder Uhr nie verbunden)",
+  "it": "App orologio non ancora installata (o orologio mai connesso)",
+  "pt": "App do relógio ainda não instalado (ou relógio nunca conectado)"
+ },
+ "⌚ Montre à jour : {0}": {
+  "en": "⌚ Watch up to date: {0}",
+  "es": "⌚ Reloj actualizado: {0}",
+  "de": "⌚ Uhr aktuell: {0}",
+  "it": "⌚ Orologio aggiornato: {0}",
+  "pt": "⌚ Relógio atualizado: {0}"
+ },
+ "⌚ Montre en {0} : mise à jour disponible": {
+  "en": "⌚ Watch on {0}: update available",
+  "es": "⌚ Reloj en {0}: actualización disponible",
+  "de": "⌚ Uhr auf {0}: Update verfügbar",
+  "it": "⌚ Orologio su {0}: aggiornamento disponibile",
+  "pt": "⌚ Relógio na {0}: atualização disponível"
+ },
+ "1. Sur la montre : Paramètres › Système › À propos › touche 7 fois « Numéro de build ». Puis Options pour les développeurs › Débogage sans fil : active-le.": {
+  "en": "1. On the watch: Settings › System › About › tap \"Build number\" 7 times. Then Developer options › Wireless debugging: turn it on.",
+  "es": "1. En el reloj: Ajustes › Sistema › Acerca de › toca 7 veces «Número de compilación». Luego Opciones para desarrolladores › Depuración inalámbrica: actívala.",
+  "de": "1. Auf der Uhr: Einstellungen › System › Über › 7-mal auf „Build-Nummer“ tippen. Dann Entwickleroptionen › Debugging über WLAN: einschalten.",
+  "it": "1. Sull'orologio: Impostazioni › Sistema › Info › tocca 7 volte «Numero build». Poi Opzioni sviluppatore › Debug wireless: attivalo.",
+  "pt": "1. No relógio: Configurações › Sistema › Sobre › toque 7 vezes em «Número da versão». Depois Opções do desenvolvedor › Depuração por Wi-Fi: ative."
+ },
+ "2. Touche « Associer un nouvel appareil » sur la montre, puis recopie l'adresse et le code affichés :": {
+  "en": "2. Tap \"Pair new device\" on the watch, then copy the address and code shown:",
+  "es": "2. Toca «Vincular nuevo dispositivo» en el reloj y copia la dirección y el código:",
+  "de": "2. Tippe auf der Uhr auf „Neues Gerät koppeln“ und übernimm Adresse und Code:",
+  "it": "2. Tocca «Associa nuovo dispositivo» sull'orologio e copia indirizzo e codice:",
+  "pt": "2. Toque em «Parear novo dispositivo» no relógio e copie o endereço e o código:"
+ },
+ "Adresse et port (192.168.1.50:41234)": {
+  "en": "Address and port (192.168.1.50:41234)",
+  "es": "Dirección y puerto (192.168.1.50:41234)",
+  "de": "Adresse und Port (192.168.1.50:41234)",
+  "it": "Indirizzo e porta (192.168.1.50:41234)",
+  "pt": "Endereço e porta (192.168.1.50:41234)"
+ },
+ "Code (6 chiffres)": {
+  "en": "Code (6 digits)",
+  "es": "Código (6 cifras)",
+  "de": "Code (6 Ziffern)",
+  "it": "Codice (6 cifre)",
+  "pt": "Código (6 dígitos)"
+ },
+ "Associer": {
+  "en": "Pair",
+  "es": "Vincular",
+  "de": "Koppeln",
+  "it": "Associa",
+  "pt": "Parear"
+ },
+ "2. ✅ Montre associée": {
+  "en": "2. ✅ Watch paired",
+  "es": "2. ✅ Reloj vinculado",
+  "de": "2. ✅ Uhr gekoppelt",
+  "it": "2. ✅ Orologio associato",
+  "pt": "2. ✅ Relógio pareado"
+ },
+ "Réassocier": {
+  "en": "Pair again",
+  "es": "Volver a vincular",
+  "de": "Erneut koppeln",
+  "it": "Associa di nuovo",
+  "pt": "Parear de novo"
+ },
+ "3. L'adresse et le port de connexion sont en haut de l'écran « Débogage sans fil » de la montre. Laisse vide pour les chercher sur le Wi-Fi.": {
+  "en": "3. The connection address and port are at the top of the watch's \"Wireless debugging\" screen. Leave empty to search the Wi-Fi.",
+  "es": "3. La dirección y el puerto de conexión están arriba en la pantalla «Depuración inalámbrica» del reloj. Déjalo vacío para buscarlos en la Wi-Fi.",
+  "de": "3. Adresse und Port stehen oben im Bildschirm „Debugging über WLAN“ der Uhr. Leer lassen, um im WLAN zu suchen.",
+  "it": "3. Indirizzo e porta di connessione sono in alto nella schermata «Debug wireless» dell'orologio. Lascia vuoto per cercarli sulla Wi-Fi.",
+  "pt": "3. O endereço e a porta de conexão ficam no topo da tela «Depuração por Wi-Fi» do relógio. Deixe vazio para procurar no Wi-Fi."
+ },
+ "Adresse et port de connexion": {
+  "en": "Connection address and port",
+  "es": "Dirección y puerto de conexión",
+  "de": "Verbindungsadresse und Port",
+  "it": "Indirizzo e porta di connessione",
+  "pt": "Endereço e porta de conexão"
+ },
+ "Installer sur la montre": {
+  "en": "Install on the watch",
+  "es": "Instalar en el reloj",
+  "de": "Auf der Uhr installieren",
+  "it": "Installa sull'orologio",
+  "pt": "Instalar no relógio"
+ },
+ "Mettre à jour la montre": {
+  "en": "Update the watch",
+  "es": "Actualizar el reloj",
+  "de": "Uhr aktualisieren",
+  "it": "Aggiorna l'orologio",
+  "pt": "Atualizar o relógio"
+ },
+ "Ensuite, coupe le débogage sans fil de la montre (il use la batterie). Pour une mise à jour : réactive-le et touche « Mettre à jour la montre ».": {
+  "en": "Then turn off the watch's wireless debugging (it drains the battery). To update: turn it back on and tap \"Update the watch\".",
+  "es": "Después, desactiva la depuración inalámbrica del reloj (gasta batería). Para actualizar: reactívala y toca «Actualizar el reloj».",
+  "de": "Danach Debugging über WLAN auf der Uhr ausschalten (kostet Akku). Für ein Update: wieder einschalten und „Uhr aktualisieren“ tippen.",
+  "it": "Poi disattiva il debug wireless dell'orologio (consuma batteria). Per aggiornare: riattivalo e tocca «Aggiorna l'orologio».",
+  "pt": "Depois, desative a depuração por Wi-Fi do relógio (gasta bateria). Para atualizar: ative de novo e toque em «Atualizar o relógio»."
+ }
+}

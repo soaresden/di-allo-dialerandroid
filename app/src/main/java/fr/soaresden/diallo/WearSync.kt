@@ -70,7 +70,11 @@ class WearListener : WearableListenerService() {
                 if (number.isEmpty() || checkSelfPermission(Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) return
                 try { getSystemService(TelecomManager::class.java).placeCall(Uri.fromParts("tel", number, null), null) } catch (_: Throwable) { }
             }
-            WearSync.SYNC -> WearSync.push(this, force = true)
+            WearSync.SYNC -> {
+                // la montre donne sa version à chaque ouverture (Réglages › Montre : à jour ou pas)
+                fr.soaresden.diallo.rec.WatchInstaller.setVersion(this, String(e.data).trim())
+                WearSync.push(this, force = true)
+            }
         }
     }
 }

@@ -40,14 +40,14 @@ object AdbLauncher {
     @Volatile var lastError: String? = null
     val pairing = mutableStateOf<String?>(null)   // texte d'état de l'association, pour l'écran de réglages
 
-    private fun files(ctx: Context) = File(ctx.filesDir, "adb").apply { mkdirs() }
+    internal fun files(ctx: Context) = File(ctx.filesDir, "adb").apply { mkdirs() }
     fun paired(ctx: Context) = CallRecorder.prefs(ctx).getBoolean("paired", false)
     fun canToggle(ctx: Context) = ctx.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == PackageManager.PERMISSION_GRANTED
     fun wifiDebugOn(ctx: Context) = try { Settings.Global.getInt(ctx.contentResolver, "adb_wifi_enabled", 0) == 1 } catch (_: Throwable) { false }
     private fun setWifiDebug(ctx: Context, on: Boolean) = try { Settings.Global.putInt(ctx.contentResolver, "adb_wifi_enabled", if (on) 1 else 0) } catch (_: Throwable) { false }
 
     // ---------- Clés et certificat (générés une fois, gardés dans l'appli) ----------
-    private class Manager(ctx: Context) : AbsAdbConnectionManager() {
+    internal class Manager(ctx: Context) : AbsAdbConnectionManager() {
         private val key: PrivateKey
         private val cert: Certificate
         init {

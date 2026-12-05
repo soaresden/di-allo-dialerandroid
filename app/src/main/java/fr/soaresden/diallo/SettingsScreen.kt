@@ -111,6 +111,7 @@ internal fun SettingsScreen(
         "gestures" -> SubScreen(tr("Gestes"), onBack = { sub = null }) { GestureSettings() }
         "qsms" -> SubScreen(tr("Réponses rapides"), onBack = { sub = null }) { QuickReplySettings() }
         "rec" -> SubScreen(tr("Enregistrement des appels"), onBack = { sub = null }) { RecordingSettings() }
+        "watch" -> SubScreen(tr("Montre"), onBack = { sub = null }) { fr.soaresden.diallo.rec.WatchSettings() }
         "backup" -> SubScreen(tr("Sauvegardes"), onBack = { sub = null }) {
             SectionCard(tr("Données")) {
                 val fv by DataFolder.folderVersion
@@ -167,6 +168,14 @@ internal fun SettingsScreen(
                 NavRow(tr("Widgets"), tr("Favoris, contact 1×1, apparence"), leading = {
                     Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) { Text("🧩", fontSize = 18.sp) }
                 }) { sub = "widgets" }
+                // Di-Allô F : installer / mettre à jour l'appli montre depuis le téléphone (débogage sans fil de la montre)
+                if (BuildConfig.FULL && !BuildConfig.LEGACY) {
+                    val wv by fr.soaresden.diallo.rec.WatchInstaller.watchVersion
+                    LaunchedEffect(Unit) { fr.soaresden.diallo.rec.WatchInstaller.loadVersion(ctx) }
+                    NavRow(tr("Montre"), wv?.let { tr("Appli montre {0}", it) } ?: tr("Installer l'appli sur ta montre Wear OS"), leading = {
+                        Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) { Text("⌚", fontSize = 18.sp) }
+                    }) { sub = "watch" }
+                }
             }
             SectionCard(tr("Téléphone")) {
                 SettingRow(tr("Application Téléphone par défaut"), if (isDefault) "Di-Allô" else tr("Non défini"), if (isDefault) null else tr("Définir"), onSetDefault); Spacer(Modifier.height(8.dp))

@@ -22,7 +22,7 @@ SDK=$(grep '^sdk.dir' local.properties | cut -d= -f2- | sed 's/\\:/:/; s/\\\\/\/
 AAPT="$(ls -d "$SDK"/build-tools/*/ | tail -1)aapt.exe"
 
 if [ "$DRY" != "--dry-run" ]; then
-  ./gradlew.bat assembleGithubRelease assembleLegacyRelease bundlePlayRelease -q
+  tools/gradle-safe.sh assembleGithubRelease assembleLegacyRelease bundlePlayRelease -q
 fi
 G=app/build/outputs/apk/github/release/app-github-release.apk
 V=$("$AAPT" dump badging "$G" | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")

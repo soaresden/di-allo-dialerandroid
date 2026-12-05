@@ -3,6 +3,10 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-05-02
+- ⌚ *(Di-Allô F)* **Installer et mettre à jour l'appli montre depuis le téléphone**, sans ordinateur : Réglages › Raccourcis › Montre. On associe la montre une fois (débogage sans fil, adresse et code), puis un bouton installe ou met à jour. Di-Allô indique si la montre est à jour
+- ⌚ Montre : la version s'écrit avec « -w » (2026-12-05-02f-w)
+
 ## 2026-12-05-01
 - ⌚ **Appli montre Wear OS** : clavier T9 avec le meilleur contact en direct, récents, « Rappeler » le dernier appel, complication des appels manqués. C'est le téléphone qui appelle
 

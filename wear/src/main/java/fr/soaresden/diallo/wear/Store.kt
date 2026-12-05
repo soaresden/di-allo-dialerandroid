@@ -79,7 +79,9 @@ object Store {
                 items.release()
                 best?.let { (_, a) -> readAsset(app, a)?.let { save(app, it) } }
             } catch (_: Throwable) { }
-            sendToPhone(app, SYNC, ByteArray(0))
+            // la version de l'appli montre : le téléphone sait si elle est à jour
+            val ver = try { app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "" } catch (_: Throwable) { "" }
+            sendToPhone(app, SYNC, ver.toByteArray())
         }.start()
     }
 
