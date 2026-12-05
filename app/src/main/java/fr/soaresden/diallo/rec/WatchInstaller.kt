@@ -40,6 +40,14 @@ internal object WatchInstaller {
     private fun prefs(c: Context) = c.getSharedPreferences("watch", Context.MODE_PRIVATE)
     fun paired(c: Context) = prefs(c).getBoolean("paired", false)
     fun lastAddress(c: Context) = prefs(c).getString("addr", "") ?: ""
+    fun lastHost(c: Context) = prefs(c).getString("host", "") ?: ""
+    /** Début de l'adresse du Wi-Fi du téléphone (« 192.168.1. ») : la montre est sur le même réseau. */
+    fun subnetPrefix(): String = try {
+        NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
+            .sortedBy { if (it.name.startsWith("wlan")) 0 else 1 }
+            .flatMap { it.inetAddresses.toList() }.filterIsInstance<Inet4Address>().firstNotNullOfOrNull { it.hostAddress }
+            ?.substringBeforeLast('.')?.plus('.') ?: ""
+    } catch (_: Throwable) { "" }
     fun loadVersion(c: Context) { if (watchVersion.value == null) watchVersion.value = prefs(c).getString("version", null) }
     fun setVersion(c: Context, v: String) { if (v.isBlank()) return; prefs(c).edit().putString("version", v).apply(); watchVersion.value = v }
 
@@ -138,9 +146,11 @@ internal fun WatchSettings() {
     val busy by WatchInstaller.busy
     val ver by WatchInstaller.watchVersion
     var paired by remember { mutableStateOf(WatchInstaller.paired(ctx)) }
-    var pairAddr by remember { mutableStateOf("") }
+    // adresse IP commune (association et connexion), ports et code : rien que des chiffres à taper
+    var ip by remember { mutableStateOf(WatchInstaller.lastHost(ctx).ifEmpty { WatchInstaller.subnetPrefix() }) }
+    var pairPort by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
-    var addr by remember { mutableStateOf(WatchInstaller.lastAddress(ctx)) }
+    var port by remember { mutableStateOf(WatchInstaller.lastAddress(ctx).substringAfterLast(':', "")) }
     var repair by remember { mutableStateOf(false) }
     val phoneVer = remember { appVersion(ctx).removeSuffix("f") }
     fun bg(work: () -> Unit) { if (busy) return; WatchInstaller.busy.value = true; Thread { try { work() } finally { WatchInstaller.busy.value = false } }.start() }
@@ -156,25 +166,41 @@ internal fun WatchSettings() {
     Spacer(Modifier.height(8.dp))
     if (!paired || repair) {
         Text(tr("2. Touche « Associer un nouvel appareil » sur la montre, puis recopie l'adresse et le code affichés :"), fontSize = 12.5.sp, color = muted())
-        OutlinedTextField(pairAddr, { pairAddr = it }, label = { Text(tr("Adresse et port (192.168.1.50:41234)")) }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(code, { code = it.filter { c -> c.isDigit() }.take(6) }, label = { Text(tr("Code (6 chiffres)")) }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth())
+        IpField(ip) { ip = it }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DigitsField(pairPort, tr("Port"), 5, Modifier.weight(1f)) { pairPort = it }
+            DigitsField(code, tr("Code (6 chiffres)"), 6, Modifier.weight(1.3f)) { code = it }
+        }
         Spacer(Modifier.height(6.dp))
-        Button(onClick = { bg { if (WatchInstaller.pair(ctx, pairAddr, code)) { paired = true; repair = false } } }, enabled = !busy && code.length == 6 && pairAddr.contains(':')) { Text(tr("Associer")) }
+        Button(onClick = { bg { if (WatchInstaller.pair(ctx, "$ip:$pairPort", code)) { paired = true; repair = false } } },
+            enabled = !busy && code.length == 6 && pairPort.isNotEmpty() && ip.count { it == '.' } == 3) { Text(tr("Associer")) }
     } else Row {
         Text(tr("2. ✅ Montre associée"), fontSize = 12.5.sp, color = muted(), modifier = Modifier.weight(1f))
         TextButton(onClick = { repair = true }) { Text(tr("Réassocier"), fontSize = 12.sp) }
     }
     Spacer(Modifier.height(10.dp))
-    Text(tr("3. L'adresse et le port de connexion sont en haut de l'écran « Débogage sans fil » de la montre. Laisse vide pour les chercher sur le Wi-Fi."), fontSize = 12.5.sp, color = muted())
-    OutlinedTextField(addr, { addr = it }, label = { Text(tr("Adresse et port de connexion")) }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
+    Text(tr("3. Le port de connexion est en haut de l'écran « Débogage sans fil » de la montre, après les deux-points. Laisse vide pour chercher la montre sur le Wi-Fi."), fontSize = 12.5.sp, color = muted())
+    if (paired && !repair) IpField(ip) { ip = it }
+    DigitsField(port, tr("Port de connexion"), 5, Modifier.fillMaxWidth()) { port = it }
     Spacer(Modifier.height(6.dp))
-    Button(onClick = { bg { WatchInstaller.install(ctx, addr) } }, enabled = !busy && paired) {
+    Button(onClick = { bg { WatchInstaller.install(ctx, if (port.isEmpty()) "" else "$ip:$port") } }, enabled = !busy && paired) {
         Text(if (ver == null) tr("Installer sur la montre") else tr("Mettre à jour la montre"))
     }
     status?.let { Spacer(Modifier.height(8.dp)); Text(it, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.primary) }
     Spacer(Modifier.height(10.dp))
     Text(tr("Ensuite, coupe le débogage sans fil de la montre (il use la batterie). Pour une mise à jour : réactive-le et touche « Mettre à jour la montre »."), fontSize = 12.sp, color = muted(.6f))
+}
+
+/** Adresse IP : clavier chiffres (la virgule devient un point). */
+@Composable
+private fun IpField(value: String, onChange: (String) -> Unit) {
+    OutlinedTextField(value, { v -> onChange(v.replace(',', '.').filter { it.isDigit() || it == '.' }.take(15)) },
+        label = { Text(tr("Adresse IP de la montre")) }, placeholder = { Text("192.168.1.50") }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun DigitsField(value: String, label: String, max: Int, modifier: Modifier, onChange: (String) -> Unit) {
+    OutlinedTextField(value, { v -> onChange(v.filter { it.isDigit() }.take(max)) }, label = { Text(label, maxLines = 1) }, singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword), modifier = modifier)
 }

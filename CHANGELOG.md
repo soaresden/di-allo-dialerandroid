@@ -3,6 +3,10 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-05-03
+- ⌚ Montre : nouveau clavier. Les touches sont à gauche, les contacts trouvés (nom et numéro) à droite, il suffit d'en toucher un pour appeler. Clavier vide : favoris et contacts les plus appelés. Appui long sur ⌫ pour tout effacer, sur 0 pour « + »
+- ⌚ *(Di-Allô F)* Réglages › Montre : l'adresse IP, les ports et le code se tapent au clavier numérique. L'adresse est préremplie avec le début de celle du Wi-Fi
+
 ## 2026-12-05-02
 - ⌚ *(Di-Allô F)* **Installer et mettre à jour l'appli montre depuis le téléphone**, sans ordinateur : Réglages › Raccourcis › Montre. On associe la montre une fois (débogage sans fil, adresse et code), puis un bouton installe ou met à jour. Di-Allô indique si la montre est à jour
 - ⌚ Montre : la version s'écrit avec « -w » (2026-12-05-02f-w)

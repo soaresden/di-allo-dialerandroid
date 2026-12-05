@@ -119,7 +119,12 @@ object Store {
         }
     }
 
-    fun match(typed: String): List<Contact> {
+    /** Favoris puis contacts les plus appelés (clavier vide). */
+    fun top(): List<Contact> = contacts.value.filter { it.fav || it.calls > 0 }
+        .sortedWith(compareByDescending<Contact> { it.fav }.thenByDescending { it.calls }.thenBy { it.name.lowercase() }).take(30)
+
+    fun match(input: String): List<Contact> {
+        val typed = input.filter { it.isDigit() }
         if (typed.isEmpty()) return emptyList()
         return contacts.value.asSequence()
             .filter { it.t9.contains(typed) || it.digits.contains(typed) }

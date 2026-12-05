@@ -9,6 +9,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
@@ -69,8 +74,7 @@ private fun App() {
     val nav = rememberSwipeDismissableNavController()
     SwipeDismissableNavHost(navController = nav, startDestination = "home") {
         composable("home") { Home(onPad = { nav.navigate("pad") }) }
-        composable("pad") { Pad(onResults = { nav.navigate("results/$it") }) }
-        composable("results/{q}") { Results(it.arguments?.getString("q") ?: "") }
+        composable("pad") { Pad() }
     }
 }
 
@@ -121,78 +125,77 @@ private fun Home(onPad: () -> Unit) {
     }
 }
 
-/* ---------------------------------------------------------------- Clavier T9 */
+/* ---------------------------------------------------------------- Clavier T9 : touches à gauche, contacts à droite */
 
 private val KEYS = listOf("1" to "", "2" to "ABC", "3" to "DEF", "4" to "GHI", "5" to "JKL", "6" to "MNO", "7" to "PQRS", "8" to "TUV", "9" to "WXYZ")
 
 @Composable
-private fun Pad(onResults: (String) -> Unit) {
+private fun Pad() {
     val ctx = LocalContext.current
     val view = LocalView.current
     var typed by rememberSaveable { mutableStateOf("") }
-    val found = remember(typed, Store.contacts.value) { Store.match(typed) }
-    fun press(d: String) { if (typed.length < 20) typed += d; view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
+    val contacts by Store.contacts
+    // rien de tapé : favoris puis contacts les plus appelés
+    val found = remember(typed, contacts) { if (typed.isEmpty()) Store.top() else Store.match(typed) }
+    val list = rememberLazyListState()
+    LaunchedEffect(typed) { list.scrollToItem(0) }
+    fun tap() = view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
 
-    Column(Modifier.fillMaxSize().background(Color.Black).padding(top = 22.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        // ligne du haut : ce qui est tapé, et le meilleur contact (touche pour voir la liste)
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+        // écran rond : le clavier, centré en hauteur, reste dans le cercle
+        val keyW = (maxWidth * 0.42f - 4.dp) / 3
+        val keyH = keyW * 0.9f
         Text(if (typed.isEmpty()) stringResource(R.string.keypad) else typed, fontSize = 15.sp, fontWeight = FontWeight.Bold,
-            maxLines = 1, color = if (typed.isEmpty()) Color.Gray else Color.White)
-        Text(
-            when { typed.isEmpty() -> " "; found.isEmpty() -> stringResource(R.string.no_match)
-                   found.size == 1 -> found[0].name; else -> found[0].name + "  +" + (found.size - 1) },
-            fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Green,
-            modifier = Modifier.width(130.dp).clickable(enabled = typed.isNotEmpty()) { onResults(typed) }, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(3.dp))
-        (KEYS.chunked(3) + listOf(listOf("⌫" to "", "0" to "+", "✓" to ""))).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(vertical = 1.5.dp)) {
-                row.forEach { (k, sub) ->
-                    val bg = when (k) { "✓" -> Green; "⌫" -> Color(0xFF3A3A3A); else -> Color(0xFF262626) }
-                    Box(Modifier.size(width = 48.dp, height = 34.dp).clip(RoundedCornerShape(17.dp)).background(bg)
-                        .clickable {
-                            when (k) {
-                                "⌫" -> { typed = typed.dropLast(1); view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
-                                "✓" -> if (typed.isNotEmpty()) onResults(typed)
-                                else -> press(k)
+            maxLines = 1, color = if (typed.isEmpty()) Color.Gray else Color.White,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = maxHeight * 0.11f))
+        Column(Modifier.align(Alignment.CenterStart).padding(start = maxWidth * 0.08f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            (KEYS.chunked(3) + listOf(listOf("⌫" to "", "0" to "+", "✓" to ""))).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    row.forEach { (k, sub) ->
+                        val bg = when (k) { "✓" -> Green; "⌫" -> Color(0xFF3A3A3A); else -> Color(0xFF262626) }
+                        Box(Modifier.size(keyW, keyH).clip(RoundedCornerShape(keyH / 2)).background(bg)
+                            .pointerInput(k) {
+                                detectTapGestures(
+                                    onTap = {
+                                        when (k) {
+                                            "⌫" -> { typed = typed.dropLast(1); tap() }
+                                            "✓" -> if (typed.isNotEmpty()) call(ctx, typed)
+                                            else -> if (typed.length < 20) { typed += k; tap() }
+                                        }
+                                    },
+                                    // appui long : ⌫ efface tout, 0 donne +
+                                    onLongPress = {
+                                        when (k) {
+                                            "⌫" -> { typed = ""; view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
+                                            "0" -> if (typed.length < 20) { typed += "+"; tap() }
+                                        }
+                                    })
+                            }, contentAlignment = Alignment.Center) {
+                            if (k == "✓") Icon(Icons.Filled.Call, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                            else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(k, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White, lineHeight = 14.sp)
+                                if (sub.isNotEmpty()) Text(sub, fontSize = 6.5.sp, color = Color.LightGray, lineHeight = 6.5.sp)
                             }
-                        }, contentAlignment = Alignment.Center) {
-                        if (k == "✓") Icon(Icons.Filled.Call, null, tint = Color.White, modifier = Modifier.size(18.dp))
-                        else Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(k, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color.White, lineHeight = 15.sp)
-                            if (sub.isNotEmpty()) Text(sub, fontSize = 7.sp, color = Color.LightGray, lineHeight = 7.sp)
                         }
                     }
                 }
             }
         }
-    }
-}
-
-/* ---------------------------------------------------------------- Résultats */
-
-@Composable
-private fun Results(typed: String) {
-    val ctx = LocalContext.current
-    val state = rememberScalingLazyListState()
-    val found = remember(typed) { Store.match(typed) }
-    Scaffold(timeText = { TimeText() }, positionIndicator = { PositionIndicator(scalingLazyListState = state) }) {
-        ScalingLazyColumn(state = state, modifier = Modifier.fillMaxSize()) {
-            item { ListHeader { Text(pluralCount(ctx, found.size)) } }
-            if (typed.length >= 3) item {
-                Chip(onClick = { call(ctx, typed) }, label = { Text(stringResource(R.string.call_x, typed), maxLines = 1) },
-                    icon = { Icon(Icons.Filled.Call, null, tint = Color.White) }, modifier = Modifier.fillMaxWidth(),
-                    colors = ChipDefaults.chipColors(backgroundColor = Green, contentColor = Color.White))
+        LazyColumn(state = list,
+            modifier = Modifier.align(Alignment.CenterEnd).width(maxWidth * 0.48f).fillMaxHeight(),
+            contentPadding = PaddingValues(top = maxHeight * 0.24f, bottom = maxHeight * 0.22f, start = 4.dp, end = maxWidth * 0.07f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (found.isEmpty()) item {
+                Text(stringResource(if (typed.isEmpty()) R.string.open_phone else R.string.no_match), fontSize = 10.sp, color = Color.Gray, lineHeight = 12.sp)
             }
-            found.forEach { c ->
-                item {
-                    Chip(onClick = { call(ctx, c.number) },
-                        label = { Text((if (c.fav) "⭐ " else "") + c.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        secondaryLabel = { Text(listOf(c.label, c.number).filter { it.isNotBlank() }.joinToString(" · "), maxLines = 1) },
-                        modifier = Modifier.fillMaxWidth(), colors = ChipDefaults.secondaryChipColors())
+            items(found) { c ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFF1C1C1C))
+                    .clickable { call(ctx, c.number) }.padding(horizontal = 6.dp, vertical = 3.dp)) {
+                    Text((if (c.fav) "⭐" else "") + c.name, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, lineHeight = 13.sp)
+                    Text(c.number, fontSize = 9.5.sp, color = Green, maxLines = 1, overflow = TextOverflow.Ellipsis, lineHeight = 11.sp)
                 }
             }
         }
     }
 }
-
-private fun pluralCount(ctx: Context, n: Int) = if (n == 0) ctx.getString(R.string.no_match) else ctx.getString(R.string.results, n)
-

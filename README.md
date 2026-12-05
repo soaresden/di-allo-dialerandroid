@@ -86,7 +86,7 @@ c'est elle qui affiche l'écran d'appel.
 - 📁 **Dossier de travail** : notes et réglages synchronisés automatiquement, et **sauvegarde quotidienne complète** du journal d'appels (et, dans Di-Allô F, des SMS/MMS photos comprises) au format *SMS Backup & Restore*. Restauration intégrée.
 
 ### ⌚ Montre Wear OS
-- **Clavier T9** au poignet, avec le meilleur contact affiché en direct, **Récents**, et **Rappeler** le dernier appel en un appui
+- **Clavier T9** au poignet : touches à gauche, contacts trouvés (nom et numéro) à droite, un appui pour appeler. **Récents**, et **Rappeler** le dernier appel en un appui
 - **Complication** pour le cadran : le nombre d'appels manqués, un appui ouvre les récents
 - C'est le téléphone qui appelle : la montre sert de télécommande. Contacts et récents viennent de Di-Allô sur le téléphone
 - Installer *(Di-Allô F)*, depuis le téléphone : sur la montre, Paramètres › Système › À propos › touche 7 fois « Numéro de build », puis Options pour les développeurs › **Débogage sans fil** (active-le). Dans Di-Allô F : **Réglages › Raccourcis › Montre** › associe la montre (adresse et code de « Associer un nouvel appareil ») › **Installer sur la montre**. Les mises à jour se font avec le même bouton

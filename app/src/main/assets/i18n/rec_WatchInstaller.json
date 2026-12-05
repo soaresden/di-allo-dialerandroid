@@ -125,13 +125,6 @@
   "it": "2. Tocca «Associa nuovo dispositivo» sull'orologio e copia indirizzo e codice:",
   "pt": "2. Toque em «Parear novo dispositivo» no relógio e copie o endereço e o código:"
  },
- "Adresse et port (192.168.1.50:41234)": {
-  "en": "Address and port (192.168.1.50:41234)",
-  "es": "Dirección y puerto (192.168.1.50:41234)",
-  "de": "Adresse und Port (192.168.1.50:41234)",
-  "it": "Indirizzo e porta (192.168.1.50:41234)",
-  "pt": "Endereço e porta (192.168.1.50:41234)"
- },
  "Code (6 chiffres)": {
   "en": "Code (6 digits)",
   "es": "Código (6 cifras)",
@@ -160,20 +153,6 @@
   "it": "Associa di nuovo",
   "pt": "Parear de novo"
  },
- "3. L'adresse et le port de connexion sont en haut de l'écran « Débogage sans fil » de la montre. Laisse vide pour les chercher sur le Wi-Fi.": {
-  "en": "3. The connection address and port are at the top of the watch's \"Wireless debugging\" screen. Leave empty to search the Wi-Fi.",
-  "es": "3. La dirección y el puerto de conexión están arriba en la pantalla «Depuración inalámbrica» del reloj. Déjalo vacío para buscarlos en la Wi-Fi.",
-  "de": "3. Adresse und Port stehen oben im Bildschirm „Debugging über WLAN“ der Uhr. Leer lassen, um im WLAN zu suchen.",
-  "it": "3. Indirizzo e porta di connessione sono in alto nella schermata «Debug wireless» dell'orologio. Lascia vuoto per cercarli sulla Wi-Fi.",
-  "pt": "3. O endereço e a porta de conexão ficam no topo da tela «Depuração por Wi-Fi» do relógio. Deixe vazio para procurar no Wi-Fi."
- },
- "Adresse et port de connexion": {
-  "en": "Connection address and port",
-  "es": "Dirección y puerto de conexión",
-  "de": "Verbindungsadresse und Port",
-  "it": "Indirizzo e porta di connessione",
-  "pt": "Endereço e porta de conexão"
- },
  "Installer sur la montre": {
   "en": "Install on the watch",
   "es": "Instalar en el reloj",
@@ -194,5 +173,33 @@
   "de": "Danach Debugging über WLAN auf der Uhr ausschalten (kostet Akku). Für ein Update: wieder einschalten und „Uhr aktualisieren“ tippen.",
   "it": "Poi disattiva il debug wireless dell'orologio (consuma batteria). Per aggiornare: riattivalo e tocca «Aggiorna l'orologio».",
   "pt": "Depois, desative a depuração por Wi-Fi do relógio (gasta bateria). Para atualizar: ative de novo e toque em «Atualizar o relógio»."
+ },
+ "Port": {
+  "en": "Port",
+  "es": "Puerto",
+  "de": "Port",
+  "it": "Porta",
+  "pt": "Porta"
+ },
+ "Port de connexion": {
+  "en": "Connection port",
+  "es": "Puerto de conexión",
+  "de": "Verbindungsport",
+  "it": "Porta di connessione",
+  "pt": "Porta de conexão"
+ },
+ "Adresse IP de la montre": {
+  "en": "Watch IP address",
+  "es": "Dirección IP del reloj",
+  "de": "IP-Adresse der Uhr",
+  "it": "Indirizzo IP dell'orologio",
+  "pt": "Endereço IP do relógio"
+ },
+ "3. Le port de connexion est en haut de l'écran « Débogage sans fil » de la montre, après les deux-points. Laisse vide pour chercher la montre sur le Wi-Fi.": {
+  "en": "3. The connection port is at the top of the watch's \"Wireless debugging\" screen, after the colon. Leave empty to search for the watch on Wi-Fi.",
+  "es": "3. El puerto de conexión está arriba en la pantalla «Depuración inalámbrica» del reloj, después de los dos puntos. Déjalo vacío para buscar el reloj en la Wi-Fi.",
+  "de": "3. Der Verbindungsport steht oben im Bildschirm „Drahtloses Debugging“ der Uhr, nach dem Doppelpunkt. Leer lassen, um die Uhr im WLAN zu suchen.",
+  "it": "3. La porta di connessione è in alto nella schermata «Debug wireless» dell'orologio, dopo i due punti. Lascia vuoto per cercare l'orologio sul Wi-Fi.",
+  "pt": "3. A porta de conexão fica no topo da tela \"Depuração por Wi-Fi\" do relógio, depois dos dois-pontos. Deixe vazio para procurar o relógio no Wi-Fi."
  }
 }
