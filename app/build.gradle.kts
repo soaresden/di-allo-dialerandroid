@@ -87,7 +87,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 : retire le code inutilisé (icônes, bibliothèques) — exigé par le Play Store au-delà de 10 Mo de DEX
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
