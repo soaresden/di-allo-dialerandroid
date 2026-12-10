@@ -3,6 +3,9 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-10-02
+- 🐞 **Correctif** : l'écran d'appel pouvait se fermer brutalement quand on lâchait le curseur « glisser pour raccrocher » avant le bout
+
 ## 2026-12-10-01
 - ⚡ Appli plus légère : le code inutilisé est retiré à la compilation, le code de Di-Allô passe d'environ 50 Mo à moins de 10 Mo. Rien ne change à l'usage
 

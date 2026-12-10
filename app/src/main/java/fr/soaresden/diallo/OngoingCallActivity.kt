@@ -499,7 +499,9 @@ private fun SlideCall(left: SlideEnd?, right: SlideEnd, knobIcon: ImageVector) {
         val density = LocalDensity.current
         val range = with(density) { (if (left != null) (maxWidth - knob) / 2 - pad else maxWidth - knob - pad * 2).toPx() }.coerceAtLeast(1f)
         val lo = if (left != null) -range else 0f
-        val f = (off.value / range).coerceIn(-1f, 1f)
+        // Curseur à un sens : le rebond du retour (spring .6) passe un peu sous 0 → alpha 1 - f > 1 → plantage
+        // (IllegalArgumentException « alpha = 1.0039841 outside the range », 10/12 en lâchant « raccrocher »).
+        val f = (off.value / range).coerceIn(if (left != null) -1f else 0f, 1f)
         val txt = cs.onSurfaceVariant
         // Libellés de la piste (s'effacent quand on glisse)
         Row(Modifier.fillMaxSize().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
