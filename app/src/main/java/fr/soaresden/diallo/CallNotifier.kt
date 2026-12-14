@@ -110,8 +110,8 @@ object CallNotifier {
 class CallActionReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
         when (i.action) {
-            HANGUP -> HyperInCallService.hangup()
-            SPEAKER -> HyperInCallService.setSpeaker(!HyperInCallService.speakerOn)
+            HANGUP -> if (OrphanCall.none) OrphanCall.hangup(ctx) else HyperInCallService.hangup()
+            SPEAKER -> if (OrphanCall.none) OrphanCall.show(ctx) else HyperInCallService.setSpeaker(!HyperInCallService.speakerOn)
         }
     }
     companion object {

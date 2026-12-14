@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- raccrocher depuis la notification un appel qu'Android a confié au dialer du système (voir OrphanCall.kt) -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -119,6 +121,10 @@
             </intent-filter>
         </activity>
         <receiver android:name=".CallActionReceiver" android:exported="false" />
+        <!-- fin d'appel alors que Di-Allô a été tué : efface la notification restée affichée -->
+        <receiver android:name=".CallEndedReceiver" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.PHONE_STATE" /></intent-filter>
+        </receiver>
         <receiver android:name=".rec.AdbLauncher$PairReceiver" android:exported="false" />
         <receiver android:name=".rec.BootReceiver" android:exported="true">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>

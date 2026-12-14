@@ -107,7 +107,13 @@ private fun Root(theme: String, onTheme: (String) -> Unit) {
     var detail by remember { mutableStateOf<String?>(null) }
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted = hasPerms(ctx); refresh++ }
-    LaunchedEffect(Unit) { if (!granted) permLauncher.launch(PERMS) }
+    LaunchedEffect(Unit) {
+        if (!granted) permLauncher.launch(PERMS)
+        // ajoutée le 14/12 : Android l'accorde sans rien demander à qui a déjà autorisé « Téléphone »
+        else if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.ANSWER_PHONE_CALLS) != PackageManager.PERMISSION_GRANTED)
+            permLauncher.launch(arrayOf(Manifest.permission.ANSWER_PHONE_CALLS))
+    }
     val roleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { refresh++ }
     var isDefault by remember { mutableStateOf(isDefaultDialer(ctx)) }
     LaunchedEffect(refresh) { isDefault = isDefaultDialer(ctx) }
@@ -435,7 +441,7 @@ private fun RecentsList(calls: List<CallRepository.CallEntry>, contacts: List<Ca
 }
 
 /* ---------- Helpers ---------- */
-private val PERMS = arrayOf(Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.READ_CONTACTS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE, Manifest.permission.POST_NOTIFICATIONS)
+private val PERMS = arrayOf(Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.READ_CONTACTS, Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE, Manifest.permission.ANSWER_PHONE_CALLS, Manifest.permission.POST_NOTIFICATIONS)
 private fun hasPerms(c: Context): Boolean = ContextCompat.checkSelfPermission(c, Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED && ContextCompat.checkSelfPermission(c, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 private fun isDefaultDialer(c: Context): Boolean = c.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_DIALER) == true
 internal fun placeCall(c: Context, number: String) {

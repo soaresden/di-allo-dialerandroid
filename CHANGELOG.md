@@ -3,6 +3,10 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-14-01
+- 🐞 **Correctif** : quand le téléphone manque de mémoire, Android peut fermer Di-Allô en plein appel et confier l'appel au dialer du système. La notification de Di-Allô restait alors affichée avec son chrono, et « Raccrocher » ne faisait rien. Maintenant « Raccrocher » coupe bien l'appel, toucher la notification ouvre l'écran d'appel du système, et elle disparaît à la fin de l'appel
+- 🧹 Version Play Store : bibliothèques inutilisées retirées (alertes « 16 ko » et « fragment » de la Play Console)
+
 ## 2026-12-10-02
 - 🐞 **Correctif** : l'écran d'appel pouvait se fermer brutalement quand on lâchait le curseur « glisser pour raccrocher » avant le bout
 

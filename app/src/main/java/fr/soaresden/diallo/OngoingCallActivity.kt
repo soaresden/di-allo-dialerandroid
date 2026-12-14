@@ -65,7 +65,11 @@ class OngoingCallActivity : ComponentActivity() {
     }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handle(intent) }
-    private fun handle(i: Intent?) { if (i?.getBooleanExtra("answer", false) == true) HyperInCallService.answer() }
+    private fun handle(i: Intent?) {
+        // Di-Allô tué en plein appel : l'appel est chez le dialer du système, on y mène (cet écran se ferme tout seul)
+        if (OrphanCall.none) return OrphanCall.show(this)
+        if (i?.getBooleanExtra("answer", false) == true) HyperInCallService.answer()
+    }
 
     /** Écran éteint contre la joue : pas de clics involontaires pendant l'appel. */
     private fun proximity(on: Boolean) {

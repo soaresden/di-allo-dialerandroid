@@ -113,6 +113,12 @@ android {
     }
 }
 
+// Version Play : pas de bibliothèque native. Les deux seules (conscrypt, spake2) servent au débogage sans fil de
+// Di-Allô F, et conscrypt, compilée avec un vieux NDK, déclenche l'alerte « appareils 16 ko » de la Play Console.
+androidComponents {
+    onVariants(selector().withFlavor("dist" to "play")) { it.packaging.jniLibs.excludes.add("**/*.so") }
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.02.00"))
     testImplementation("junit:junit:4.13.2")
@@ -131,4 +137,5 @@ dependencies {
     implementation("org.conscrypt:conscrypt-android:2.5.3")
     implementation("de.sciss:jump3r:1.0.5")   // encodeur MP3 (LAME en Java, LGPL)
     implementation("com.google.android.gms:play-services-wearable:18.1.0")   // montre Wear OS : contacts, récents, appels
+    constraints { implementation("androidx.fragment:fragment:1.6.2") { because("play-services tire la 1.0.0, signalée obsolète par la Play Console") } }
 }
