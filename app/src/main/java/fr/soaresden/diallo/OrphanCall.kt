@@ -39,6 +39,7 @@ internal object OrphanCall {
 class CallEndedReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
         if (i.action != TelephonyManager.ACTION_PHONE_STATE_CHANGED) return
-        if (i.getStringExtra(TelephonyManager.EXTRA_STATE) == TelephonyManager.EXTRA_STATE_IDLE && OrphanCall.none) CallNotifier.cancel(ctx)
+        if (i.getStringExtra(TelephonyManager.EXTRA_STATE) != TelephonyManager.EXTRA_STATE_IDLE) return
+        if (OrphanCall.none) CallNotifier.cancel(ctx) else HyperInCallService.recheck()   // appels fantômes restés en mémoire
     }
 }

@@ -54,13 +54,41 @@ class HyperInCallService : InCallService() {
         else callState.intValue = Call.STATE_DISCONNECTED
         version.intValue++
 
-        if (top.any { it.state == Call.STATE_RINGING }) RingGestures.start(this) else RingGestures.stop()
+        if (top.any { it.state == Call.STATE_RINGING }) { RingGestures.start(this); checkStale() } else RingGestures.stop()
         // haut-parleur auto : capteurs lancés dès la sonnerie / la numérotation, pour être prêt au décroché
         if (live.isNotEmpty() && !AutoSpeaker.active.value) AutoSpeaker.start(this)
         if (justAnswered) AutoSpeaker.onConnected()
         if (live.isEmpty()) AutoSpeaker.stop()
         autoRecord(live)
         CallNotifier.update(this)
+    }
+
+    /**
+     * Appels fantômes : il arrive qu'Android termine un appel sans prévenir Di-Allô (vu le 15/12 sur un double appel
+     * parti en messagerie : l'écran restait sur « Double appel… » et « Raccrocher et répondre » coupait l'appel en cours).
+     * Tant qu'un appel sonne, on compare avec Telecom toutes les 2,5 s ; un écart qui dure au moins 2 s retire l'appel.
+     */
+    private var suspects: Map<Call, Long> = emptyMap()   // appel → depuis quand il ne colle plus avec Telecom
+    private val staleRun = Runnable { checkStale() }
+    fun checkStale() {
+        main.removeCallbacks(staleRun)
+        // état global du téléphone tenu par Telecom : IDLE = aucun appel, OFFHOOK = en appel mais rien ne sonne
+        val tel = getSystemService(android.telephony.TelephonyManager::class.java) ?: return
+        val st = try { @Suppress("DEPRECATION") tel.callState } catch (_: SecurityException) { return }
+        val inCall = st != android.telephony.TelephonyManager.CALL_STATE_IDLE
+        val ringing = st == android.telephony.TelephonyManager.CALL_STATE_RINGING
+        val live = liveCalls()
+        val now = when {
+            !inCall -> Companion.calls.toSet()
+            !ringing -> live.filter { it.state == Call.STATE_RINGING }.toSet()
+            else -> emptySet()
+        }
+        val t = android.os.SystemClock.elapsedRealtime()
+        suspects = now.associateWith { suspects[it] ?: t }
+        val gone = suspects.filterValues { t - it >= 2_000 }.keys
+        suspects = suspects - gone
+        gone.forEach { onCallRemoved(it) }
+        if (suspects.isNotEmpty() || liveCalls().any { it.state == Call.STATE_RINGING }) main.postDelayed(staleRun, 2_500)
     }
 
     /** Enregistrement : démarre tout seul selon le mode choisi, s'arrête quand il n'y a plus d'appel. */
@@ -80,7 +108,7 @@ class HyperInCallService : InCallService() {
         super.onCreate(); CrashLog.install(this); I18n.ensure(this); instance = this; DataFolder.init(this)
         if (Companion.calls.isEmpty()) CallNotifier.cancel(this)   // reste d'un appel d'avant un plantage
     }
-    override fun onDestroy() { AutoSpeaker.stop(); RingGestures.stop(); CallNotifier.cancel(this); if (instance === this) instance = null; super.onDestroy() }
+    override fun onDestroy() { main.removeCallbacks(staleRun); AutoSpeaker.stop(); RingGestures.stop(); CallNotifier.cancel(this); if (instance === this) instance = null; super.onDestroy() }
 
     override fun onCallAdded(call: Call) {
         if (Companion.calls.isEmpty()) { AutoSpeaker.stop(); fr.soaresden.diallo.rec.CallRecorder.message.value = null }
@@ -112,6 +140,7 @@ class HyperInCallService : InCallService() {
     }
 
     override fun onCallRemoved(call: Call) {
+        if (call !in Companion.calls) return   // déjà retiré comme appel fantôme
         call.unregisterCallback(callback)
         Companion.calls.remove(call)
         simAsked.remove(call)
@@ -145,6 +174,8 @@ class HyperInCallService : InCallService() {
         /** Incrémenté à chaque changement d'un appel (les objets Call ne sont pas observables). */
         val version = mutableIntStateOf(0)
         @Volatile private var instance: HyperInCallService? = null
+        /** Vérifie que les appels connus existent encore pour Telecom (voir checkStale). */
+        fun recheck() { main.post { instance?.checkStale() } }
         private val main = Handler(Looper.getMainLooper())
 
         fun numberOf(c: Call): String = c.details?.handle?.schemeSpecificPart ?: ""
