@@ -3,6 +3,9 @@
 Les versions sont numérotées `AAAA-MM-JJ-NN` (date du build, puis numéro du build du jour).
 La dernière version est dans les [Releases](../../releases). Seules les versions récentes sont listées ici.
 
+## 2026-12-16-01
+- 🐞 *(Di-Allô F)* **Correctif restauration des SMS** : sur certains téléphones Xiaomi (HyperOS), après avoir choisi Di-Allô comme app SMS, l'import ne démarrait jamais et aucune progression ne s'affichait. Di-Allô croyait que le rôle lui avait été refusé. Il vérifie maintenant le rôle directement auprès d'Android : l'import se lance, et l'encadré « Remettre Google Messages par défaut » s'affiche bien ensuite
+
 ## 2026-12-15-01
 - 🐞 **Correctif double appel** : quand le 2e appel partait en messagerie, Android oubliait parfois de prévenir Di-Allô. L'écran restait sur « Double appel… », et « Raccrocher et répondre » coupait l'appel en cours pour un appel qui n'existait plus. Di-Allô vérifie maintenant auprès d'Android qu'un appel qui sonne existe encore, et retire tout seul un appel fantôme au bout de quelques secondes
 

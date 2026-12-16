@@ -113,4 +113,11 @@ internal fun openDefaultApps(ctx: Context) {
     catch (_: Throwable) { try { ctx.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) { } }
 }
 
-internal fun isDefaultSms(ctx: Context): Boolean = Telephony.Sms.getDefaultSmsPackage(ctx) == ctx.packageName
+/**
+ * Vrai si Di-Allô tient le rôle SMS. On demande au RoleManager et pas à Telephony.Sms.getDefaultSmsPackage() :
+ * sur HyperOS celui-ci renvoie null quand une appop secondaire (READ_CELL_BROADCASTS) est bloquée,
+ * alors que le rôle est bien accordé — l'import croyait le rôle refusé et ne démarrait jamais.
+ */
+internal fun isDefaultSms(ctx: Context): Boolean =
+    try { ctx.getSystemService(android.app.role.RoleManager::class.java)?.isRoleHeld(android.app.role.RoleManager.ROLE_SMS) == true }
+    catch (_: Throwable) { Telephony.Sms.getDefaultSmsPackage(ctx) == ctx.packageName }
